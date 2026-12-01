@@ -49,6 +49,19 @@ def generer_dashboard(analyse, kpis, chemin_sortie, demo=False):
 
 _GABARIT = """<!DOCTYPE html>
 <html lang="fr">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="Projet personnel de Rachid Fadili - tableau de bord pour engins de chantier.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rachid Fadili - Suivi carburant engins">
+<meta property="og:description" content="Projet personnel de Rachid Fadili - tableau de bord pour engins de chantier.">
+<meta property="og:url" content="https://suivi-carburant-engins-rachid.surge.sh/">
+<meta property="og:image" content="https://suivi-carburant-engins-rachid.surge.sh/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suivi-carburant-engins-rachid.surge.sh/og.png">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,11 +144,13 @@ th,td{border-color:#382c17}
 .bars{border-color:#4a3a1d}
 .repbar{background:#2a2113}
 footer{color:var(--doux);font-size:12px;margin-bottom:18px}
+.owner-name{flex-basis:100%;display:block;font-size:clamp(38px,9vw,64px);font-weight:800;line-height:1.05;letter-spacing:.5px;color:#fff;margin:2px 0 8px;text-shadow:0 2px 10px rgba(10,6,1,.6)}
 </style>
 </head>
 <body>
 <header>
-  <div class="kicker">Projet personnel de Rachid Fadili</div>
+  <div class="kicker">Projet personnel de</div>
+  <div class="owner-name">Rachid Fadili</div>
   <h1>Suivi carburant engins</h1>
   <span class="sous" id="periode"></span>
   <span class="badge-demo" id="demo" style="display:none">JEU DE DONNEES GENERE</span>
