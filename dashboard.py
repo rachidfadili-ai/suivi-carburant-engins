@@ -54,7 +54,7 @@ _GABARIT = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivi carburant engins - Tableau de bord</title>
 <style>
-:root{--fond:#14100a;--carte:#211a10;--encre:#f0ead9;--doux:#b0a284;--ligne:#382c17;
+:root{color-scheme:dark;--fond:#14100a;--carte:#211a10;--encre:#f0ead9;--doux:#b0a284;--ligne:#382c17;
 --accent:#f59e0b;--ok:#22c55e;--info:#38bdf8;--warn:#f59e0b;--bad:#ef4444;--eleve:#eab308;--na:#64748b}
 *{box-sizing:border-box}
 body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fond);color:var(--encre);padding:18px}
@@ -80,7 +80,9 @@ thead th{background:#eef2f9;font-weight:600}
 .pastille{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .legende{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--doux);margin:6px 0 10px}
 .filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.filtres input,.filtres select{padding:5px 8px;border:1px solid var(--ligne);border-radius:6px;font-size:13px;background:#fff}
+.filtres input,.filtres select{padding:5px 8px;border:1px solid var(--ligne);border-radius:6px;font-size:13px;background:#14100a;color:#f0ead9}
+.filtres input::placeholder{color:#8a7c5c}
+.filtres select option{background:#14100a;color:#f0ead9}
 .note{font-size:12px;color:var(--doux);margin-top:8px}
 .graphwrap{display:flex;gap:8px;align-items:stretch;margin-top:6px}
 .axey{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--doux);text-align:right;padding-bottom:18px}
@@ -114,6 +116,7 @@ background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmc
 border-radius:14px;padding:26px 24px 20px;color:#fff;
 box-shadow:0 8px 30px rgba(10,6,1,.5)}
 h1{font-size:26px;letter-spacing:.3px;text-shadow:0 2px 8px rgba(10,6,1,.6)}
+.kicker{display:block;font-size:12px;font-weight:700;letter-spacing:2.5px;color:#fcd34d;text-transform:uppercase;margin-bottom:4px;text-shadow:0 1px 4px rgba(10,6,1,.6)}
 header .sous{color:#f0e2c8}
 .badge-demo{background:rgba(250,204,21,.18);color:#fde68a;border-color:#f59e0b}
 .carte,.section{background:rgba(33,26,16,.94);box-shadow:0 4px 18px rgba(10,6,1,.35)}
@@ -122,7 +125,7 @@ h2{color:#fff}
 thead th{background:#2b2110;color:#e8dfc8}
 th,td{border-color:#382c17}
 .codecol{background:#251c0d;color:#f0ead9}
-select,.filtres input{background:#14100a;color:#f0ead9;border-color:#4a3a1d}
+.filtres input,.filtres select{background:#14100a;color:#f0ead9;border-color:#4a3a1d}
 .pager button{background:#14100a;color:#f0ead9;border-color:#4a3a1d}
 .bar:hover,.bar.actif{background:#d97706}
 .bars{border-color:#4a3a1d}
@@ -132,6 +135,7 @@ footer{color:var(--doux);font-size:12px;margin-bottom:18px}
 </head>
 <body>
 <header>
+  <div class="kicker">Projet personnel de Rachid Fadili</div>
   <h1>Suivi carburant engins</h1>
   <span class="sous" id="periode"></span>
   <span class="badge-demo" id="demo" style="display:none">JEU DE DONNEES GENERE</span>
@@ -211,7 +215,7 @@ function unite(e){ return e.cpt === "km" ? "L/100km" : "L/h"; }
 function fmt(n, d){ return (n === null || n === undefined) ? "-" : Number(n).toFixed(d === undefined ? 1 : d); }
 function dateFR(j){ var p = j.split("-"); return p[2] + "/" + p[1]; }
 
-document.getElementById("periode").textContent = "Periode : " + M.periode;
+if (!M.demo) document.getElementById("periode").textContent = "Periode : " + M.periode;
 if (M.demo) document.getElementById("demo").style.display = "";
 
 var kpis = [
